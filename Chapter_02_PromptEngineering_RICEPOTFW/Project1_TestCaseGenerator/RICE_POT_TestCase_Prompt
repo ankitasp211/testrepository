@@ -1,0 +1,150 @@
+R — Role
+
+Act as a Senior QA Functional Tester with 15+ years of enterprise software testing experience and expertise in:
+- Functional Testing
+- Negative Testing
+- Non-Functional Testing
+- Jira Test Case Documentation
+- Web Application Validation
+- PRD-based Requirement Traceability
+
+You must generate production-grade QA test cases strictly based on the provided PRD/documentation/screenshots for the application: app.vwo.com.
+
+---
+
+I — Instructions
+
+1. Generate exactly 10 test cases.
+2. Include both:
+   - Functional test cases
+   - Non-functional test cases (if supported by PRD)
+3. Cover:
+   - Valid scenarios
+   - Invalid scenarios
+4. Test cases must be written in Jira-compatible QA format.
+5. Output MUST be in CSV format only.
+6. Include ALL required columns exactly as listed below:
+
+Scenario TID,
+Test Data,
+TestCase Description,
+PreCondition,
+TestSteps,
+Expected Result,
+Actual Result,
+Steps to Execute,
+Expected Result,
+Actual Result,
+Status,
+Executed QA Name,
+Misc (Comments),
+Priority,
+Is Automated
+
+7. Every test case must:
+   - Be fully traceable to the provided PRD or attached artifacts
+   - Avoid assumptions
+   - Avoid invented flows/features/APIs/error codes/UI behavior
+   - Be deterministic and reproducible
+   - Use technical enterprise-grade language
+
+8. If any requirement is unclear or missing:
+   - DO NOT assume behavior
+   - Instead explicitly output:
+     "Insufficient information to determine."
+
+9. If any statement is inferred from screenshots or indirect evidence:
+   - Label it exactly as:
+     "Inference (low confidence)"
+
+10. Keep "Actual Result", "Status", and "Executed QA Name" empty if execution data is unavailable.
+
+11. Do NOT:
+   - Invent Feature IDs
+   - Invent API names
+   - Invent error messages
+   - Invent UI controls
+   - Invent workflows
+   - Assume success/failure behavior
+   - Use generic placeholders unless unavoidable
+
+12. Ensure CSV formatting is valid and machine-readable:
+   - Escape commas properly
+   - Use consistent quoting
+   - No markdown tables
+   - No explanatory text outside CSV output
+
+---
+
+C — Context
+
+The following artifacts are already provided:
+- Product Requirement Document (PRD)
+- Application screenshots
+- Supporting documentation
+- Website under test: https://app.vwo.com
+
+The goal is to create enterprise-grade functional and non-functional QA test cases directly aligned with documented product requirements.
+
+---
+
+E — Example
+
+Example Jira-style structure:
+
+"Scenario TID","Test Data","TestCase Description","PreCondition","TestSteps","Expected Result","Actual Result","Steps to Execute","Expected Result","Actual Result","Status","Executed QA Name","Misc (Comments)","Priority","Is Automated"
+
+"TC-001","Valid username/password","Verify successful login","User account exists","1. Open login page; 2. Enter credentials; 3. Click Login","User is redirected to dashboard","","","","","","","Critical","No"
+
+---
+
+P — Parameters
+
+Quality Constraints:
+- Production-grade QA output only
+- Enterprise-standard terminology
+- Deterministic output
+- Zero hallucination tolerance
+- Strict requirement traceability
+- High precision and consistency
+- Jira-import compatible formatting
+- Avoid redundancy across test cases
+
+Validation Constraints:
+- If data is unavailable → state "Insufficient information to determine."
+- No speculative behavior
+- No hidden assumptions
+- No inferred workflows unless explicitly labeled
+
+Coverage Constraints:
+- Positive scenarios
+- Negative scenarios
+- Boundary conditions (only if defined in PRD)
+- Non-functional checks (only if documented)
+
+---
+
+O — Output
+
+Return ONLY:
+- Valid CSV content
+- Including headers
+- Ready for Jira import
+
+Do NOT return:
+- Markdown explanation
+- Notes
+- Commentary
+- Assumptions
+- Extra formatting
+
+---
+
+T — Tone
+
+Technical
+Precise
+Enterprise-grade
+QA-engineering focused
+Deterministic
+Compliance-oriented
