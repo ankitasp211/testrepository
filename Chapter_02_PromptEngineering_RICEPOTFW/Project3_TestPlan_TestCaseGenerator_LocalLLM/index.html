@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Test Plan & Test Case Generator UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div>
+        <h1>Test Plan & Test Case Generator</h1>
+        <p>UI scaffold for the local prompt-based generator project.</p>
+      </div>
+      <div class="meta">
+        <span>Project: LocalLLM Test Plan Generator</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="pane pane-left">
+        <div class="card">
+          <h2>Inputs</h2>
+          <label for="projectName">Project Name</label>
+          <input id="projectName" type="text" placeholder="Enter a name for this test run" value="VWO Login Test Plan" />
+
+          <label for="prdText">Product Requirements Document (PRD)</label>
+          <textarea id="prdText" rows="10" placeholder="Paste PRD content here..."></textarea>
+
+          <div class="file-loader">
+            <label for="prdFile" class="button secondary">Load PRD file</label>
+            <input id="prdFile" type="file" accept=".md,.txt" />
+          </div>
+
+          <div class="actions">
+            <button id="generateButton" class="button primary">Generate Output</button>
+            <button id="clearButton" class="button secondary">Clear</button>
+          </div>
+
+          <div class="note-box">
+            <strong>Note:</strong> This UI is a front-end scaffold. Connect it to a local LLM or backend to produce real test plans and CSV test cases.
+          </div>
+        </div>
+
+        <div class="card card-small">
+          <h2>Prompt Reference</h2>
+          <p>This generator uses the local prompt engineering workflow and the skill definition contained in <code>SkillFile.md</code>.</p>
+          <button id="togglePrompt" class="button tertiary">Show / Hide Prompt</button>
+          <pre id="promptBox" class="collapsed"></pre>
+        </div>
+      </section>
+
+      <section class="pane pane-right">
+        <div class="card">
+          <h2>Generated Output</h2>
+          <div class="output-section">
+            <label for="planOutput">Test Plan Preview</label>
+            <textarea id="planOutput" rows="10" readonly placeholder="Generated test plan will appear here."></textarea>
+          </div>
+          <div class="output-section">
+            <label for="csvOutput">Test Cases CSV Preview</label>
+            <textarea id="csvOutput" rows="10" readonly placeholder="Generated CSV test cases will appear here."></textarea>
+          </div>
+          <div class="actions">
+            <button id="copyPlan" class="button tertiary">Copy Plan</button>
+            <button id="copyCsv" class="button tertiary">Copy CSV</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "local-testplan-generator",
+  "version": "0.1.0",
+  "description": "Local UI and backend for generating test plans and CSV test cases from PRD input.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3"
+  }
+}
